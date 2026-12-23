@@ -12,12 +12,18 @@ import { loginAction } from "@/src/services/auth.service";
 import InputField from "@/components/forms/InputField";
 import { toast } from "sonner";
 
+const demoCredentials = {
+  email: "admin@doctortracker.local",
+  password: "ChangeMe@12345",
+};
+
 export default function LoginForm() {
   const router = useRouter();
 
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
@@ -79,6 +85,43 @@ export default function LoginForm() {
           autoComplete="current-password"
           required
         />
+
+        <section className="rounded-xl border border-blue-100 bg-blue-50 p-4">
+          <h2 className="text-sm font-semibold text-slate-900">
+            Recruiter demo access
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Use these credentials to explore Doctor Tracker.
+          </p>
+          <dl className="mt-3 space-y-2 text-sm">
+            <div>
+              <dt className="font-medium text-slate-600">Email</dt>
+              <dd className="break-all font-mono text-slate-900">
+                {demoCredentials.email}
+              </dd>
+            </div>
+            <div>
+              <dt className="font-medium text-slate-600">Password</dt>
+              <dd className="font-mono text-slate-900">
+                {demoCredentials.password}
+              </dd>
+            </div>
+          </dl>
+          <button
+            type="button"
+            onClick={() => {
+              setValue("email", demoCredentials.email, {
+                shouldValidate: true,
+              });
+              setValue("password", demoCredentials.password, {
+                shouldValidate: true,
+              });
+            }}
+            className="mt-3 text-sm font-semibold text-blue-700 underline-offset-4 hover:underline"
+          >
+            Use these credentials
+          </button>
+        </section>
 
         <button
           type="submit"
