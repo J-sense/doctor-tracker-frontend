@@ -16,14 +16,13 @@ export default function DoctorPageHeader() {
       </div>
 
       <Button
-        asChild
+        render={<Link href="/doctors/create" />}
+        nativeButton={false}
         size="lg"
         className="min-h-11 w-full px-4 sm:w-auto"
       >
-        <Link href="/doctors/create">
-          <Plus aria-hidden="true" />
-          Add doctor
-        </Link>
+        <Plus aria-hidden="true" />
+        Add doctor
       </Button>
     </header>
   );

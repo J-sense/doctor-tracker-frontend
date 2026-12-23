@@ -6,26 +6,16 @@ import { toast } from "sonner";
 
 import Pagination from "@/components/ui/pagination";
 import { deletePatientAction } from "@/src/services/patient.actions";
+import { initialPatientFilters } from "./patient.constants";
 import PatientFilters from "./PatientFilters";
 import PatientPageHeader from "./PatientPageHeader";
 import PatientTable from "./PatientTable";
 
 import { getPatients } from "@/src/services/patient.service";
 
-const initialFilters = {
-  search: "",
-  gender: "",
-  condition: "",
-  doctor: "",
-  startDate: "",
-  endDate: "",
-  page: 1,
-  limit: 10,
-};
-
 export default function PatientPageMain() {
   const queryClient = useQueryClient();
-  const [filters, setFilters] = useState(initialFilters);
+  const [filters, setFilters] = useState(initialPatientFilters);
 
   const {
     data: response,
@@ -35,7 +25,7 @@ export default function PatientPageMain() {
   } = useQuery({
     queryKey: ["patients", filters],
     queryFn: () => getPatients(filters),
-    staleTime: 0,
+    staleTime: 60_000,
     retry: false,
   });
 
@@ -60,7 +50,10 @@ export default function PatientPageMain() {
     onError: () => toast.error("Could not delete patient."),
   });
 
-  const updateFilter = (key: keyof typeof initialFilters, value: string) => {
+  const updateFilter = (
+    key: keyof typeof initialPatientFilters,
+    value: string,
+  ) => {
     setFilters((prev) => ({
       ...prev,
       [key]: value,
@@ -68,9 +61,7 @@ export default function PatientPageMain() {
     }));
   };
 
-  const handleReset = () => {
-    setFilters(initialFilters);
-  };
+  const handleReset = () => setFilters(initialPatientFilters);
 
   const handleDeletePatient = (patientId: string, patientName: string) => {
     if (window.confirm(`Delete ${patientName}?`)) {

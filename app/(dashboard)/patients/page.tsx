@@ -1,5 +1,5 @@
 import PatientPageMain from "@/src/modules/patient/PatientPageMain";
-import { httpClient } from "@/lib/axios/httpClient";
+import { initialPatientFilters } from "@/src/modules/patient/patient.constants";
 import {
   dehydrate,
   HydrationBoundary,
@@ -11,9 +11,9 @@ import { getPatients } from "@/src/services/patient.service";
 async function PatientPageContent() {
   const queryClient = new QueryClient();
 
-  await queryClient.query({
-    queryKey: ["patient"],
-    queryFn: getPatients,
+  await queryClient.prefetchQuery({
+    queryKey: ["patients", initialPatientFilters],
+    queryFn: () => getPatients(initialPatientFilters),
     staleTime: 60_000,
     retry: false,
   });

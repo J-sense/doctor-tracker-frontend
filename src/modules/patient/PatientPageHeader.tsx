@@ -12,11 +12,12 @@ export default function PatientPageHeader() {
         </p>
       </div>
 
-      <Button asChild>
-        <Link href="/patients/create">
-          <Plus className="mr-2 size-4" />
-          Add Patient
-        </Link>
+      <Button
+        render={<Link href="/patients/create" />}
+        nativeButton={false}
+      >
+        <Plus className="mr-2 size-4" aria-hidden="true" />
+        Add Patient
       </Button>
     </div>
   );

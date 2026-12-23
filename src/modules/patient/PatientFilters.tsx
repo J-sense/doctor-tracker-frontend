@@ -60,6 +60,9 @@ export default function PatientFilters({
     ).values(),
   ];
 
+  const parseFilterValue = (value: string | null) =>
+    value === null || value === "all" ? "" : value;
+
   return (
     <div className="space-y-4 rounded-xl border bg-card p-4">
       {/* Search */}
@@ -83,9 +86,7 @@ export default function PatientFilters({
 
         <Select
           value={gender || "all"}
-          onValueChange={(value) =>
-            onGenderChange(value === "all" ? "" : value)
-          }
+          onValueChange={(value) => onGenderChange(parseFilterValue(value))}
         >
           <SelectTrigger className="h-9 w-[140px]">
             <SelectValue placeholder="Gender" />
@@ -100,9 +101,7 @@ export default function PatientFilters({
 
         <Select
           value={condition || "all"}
-          onValueChange={(value) =>
-            onConditionChange(value === "all" ? "" : value)
-          }
+          onValueChange={(value) => onConditionChange(parseFilterValue(value))}
         >
           <SelectTrigger className="h-9 w-[170px]">
             <SelectValue placeholder="Condition" />
@@ -119,9 +118,7 @@ export default function PatientFilters({
 
         <Select
           value={doctor || "all"}
-          onValueChange={(value) =>
-            onDoctorChange(value === "all" ? "" : value)
-          }
+          onValueChange={(value) => onDoctorChange(parseFilterValue(value))}
         >
           <SelectTrigger className="h-9 w-[190px]">
             <SelectValue placeholder="Doctor" />

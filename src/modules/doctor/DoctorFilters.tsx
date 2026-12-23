@@ -46,8 +46,8 @@ export default function DoctorFilters({
   const statusValue = (value: boolean | undefined) =>
     value === undefined ? "all" : String(value);
 
-  const parseStatus = (value: string) =>
-    value === "all" ? undefined : value === "true";
+  const parseStatus = (value: string | null) =>
+    value === null || value === "all" ? undefined : value === "true";
 
   return (
     <div className="space-y-4 rounded-xl border bg-card p-4">

@@ -119,22 +119,32 @@ export default function DoctorTable({
 
                 <TableCell>
                   <div className="flex justify-end gap-2">
-                    <Button variant="outline" size="icon" asChild>
-                      <Link
-                        href={`/doctors/${doctor._id}`}
-                        aria-label={`View ${doctor.name}`}
-                      >
-                        <Eye className="size-4" />
-                      </Link>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      render={
+                        <Link
+                          href={`/doctors/${doctor._id}`}
+                          aria-label={`View ${doctor.name}`}
+                        />
+                      }
+                      nativeButton={false}
+                    >
+                      <Eye className="size-4" aria-hidden="true" />
                     </Button>
 
-                    <Button variant="outline" size="icon" asChild>
-                      <Link
-                        href={`/doctors/${doctor._id}/edit`}
-                        aria-label={`Edit ${doctor.name}`}
-                      >
-                        <Pencil className="size-4" />
-                      </Link>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      render={
+                        <Link
+                          href={`/doctors/${doctor._id}/edit`}
+                          aria-label={`Edit ${doctor.name}`}
+                        />
+                      }
+                      nativeButton={false}
+                    >
+                      <Pencil className="size-4" aria-hidden="true" />
                     </Button>
 
                     <Button
